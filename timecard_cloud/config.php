@@ -1,9 +1,9 @@
 <?php
 // Rename this file to config.php and enter your hosting database details.
-define('DB_HOST', '127.0.0.1');
-define('DB_NAME', 'mypayslip');
-define('DB_USER', 'mypayslip_user');
-define('DB_PASS', 'YOUR_DATABASE_PASSWORD');
+define('DB_HOST', getenv('DB_HOST') ?: '127.0.0.1');
+define('DB_NAME', getenv('DB_NAME') ?: 'mypayslip');
+define('DB_USER', getenv('DB_USER') ?: 'mypayslip_user');
+define('DB_PASS', getenv('DB_PASS') ?: '');
 define('APP_NAME', 'My Timecard & Payslip');
 date_default_timezone_set('Asia/Manila');
 
