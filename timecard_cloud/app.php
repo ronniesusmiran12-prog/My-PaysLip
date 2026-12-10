@@ -140,7 +140,7 @@
         <h2>Payroll calculation</h2>
         <div class="grid"><div><label for="from">From</label><input type="date" id="from"></div><div><label for="to">To</label><input type="date" id="to"></div></div>
         <button class="primary action-button" id="calc">Refresh payroll / View payslip</button>
-        <p class="hint">Payroll automatically recalculates when the date range, deductions, attendance, or settings change. It includes saved timecards only. Late Time In and lunch returns beyond your configured unpaid-break duration are deducted per minute, using daily rate ÷ paid hours and the day-type multiplier. Holiday multipliers: regular holiday 200%, special non-working holiday 130%; on a rest day: 260% and 150%. Overtime is paid at 130% of the applicable hourly/day rate. Confirm eligibility and rates with your employer.</p>
+        <p class="hint">Payroll automatically recalculates when the date range, deductions, attendance, or settings change. Hourly rate = daily rate ÷ paid hours per day; regular earnings use paid hours × hourly rate × day multiplier, while overtime is shown separately. Late Time In and lunch returns beyond your configured unpaid-break duration are deducted per minute using the applicable hourly/day rate. Holiday multipliers: regular holiday 200%, special non-working holiday 130%; on a rest day: 260% and 150%. Overtime is paid at 130% of the applicable hourly/day rate. Confirm eligibility and rates with your employer.</p>
       </div>
       <div class="stats">
         <div><small>Gross earnings</small><b id="gross">₱0.00</b></div>

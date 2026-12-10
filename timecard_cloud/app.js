@@ -225,11 +225,13 @@ function entryKind(entry){
   return entry.day_type;
 }
 function overtimeHours(entry){return Math.max(0,Number(entry?.overtime_hours||0))}
-function overtimePay(entry){
+function hourlyRate(){
   const paidHoursPerDay=Number(APP.user.paid_hours);
-  if(paidHoursPerDay<=0||overtimeHours(entry)<=0)return 0;
-  const hourlyRate=Number(APP.user.daily_rate)/paidHoursPerDay;
-  return Math.round(overtimeHours(entry)*hourlyRate*multiplier(entryKind(entry))*1.30*100)/100;
+  return paidHoursPerDay>0?Number(APP.user.daily_rate)/paidHoursPerDay:0;
+}
+function overtimePay(entry){
+  if(hourlyRate()<=0||overtimeHours(entry)<=0)return 0;
+  return Math.round(overtimeHours(entry)*hourlyRate()*multiplier(entryKind(entry))*1.30*100)/100;
 }
 function autoKind(date){
   const holiday=holidayForDate(date);
@@ -240,7 +242,9 @@ function autoKind(date){
   if(holiday?.holiday_type==='specialWorking')return rest?'rest':'specialWorking';
   return rest?'rest':'regular';
 }
-function entryGrossPay(entry){return Number(APP.user.daily_rate)*multiplier(entryKind(entry))}
+function entryGrossPay(entry){
+  return Math.round(paidHours(entry)*hourlyRate()*multiplier(entryKind(entry))*100)/100;
+}
 function timeInLateMinutes(entry){
   if(!entry?.time_in||!APP.user.duty_start)return 0;
   const toMinutes=time=>{const [hours,minutes]=time.split(':').map(Number);return hours*60+minutes};
@@ -688,14 +692,14 @@ function calculatePayroll(navigate=false,showError=true){
   const deduct=['sss','philhealth','pagibig','hic','tax','other'].reduce((total,id)=>total+Number($(id).value||0),0);
   const totalDeduct=deduct+lateDeduct;
   pay={from,to,sums,records,gross:gross+overtimeEarnings,deduct,lateDeduct,totalDeduct,net:gross+overtimeEarnings-totalDeduct,hours,overtimeHoursTotal,overtimeEarnings};
-  $('gross').textContent=peso(gross);
+  $('gross').textContent=peso(pay.gross);
   $('lateDeductTotal').textContent=peso(lateDeduct);
   $('deductTotal').textContent=peso(deduct);
   $('net').textContent=peso(pay.net);
   $('hours').textContent=hours.toFixed(2);
   const lateIn=records.reduce((total,entry)=>total+timeInLateMinutes(entry),0);
   const lateLunch=records.reduce((total,entry)=>total+lunchReturnLateMinutes(entry),0);
-  $('breakdown').innerHTML=(Object.entries(sums).map(([kind,amount])=>`<p>${escapeHtml(kindName(kind))}: <b>${peso(amount)}</b></p>`).join('')||'<p>No attendance records in this period.</p>')+`<p>Overtime: ${overtimeHoursTotal.toFixed(2)} hr · 130% ordinary-day base (plus applicable day multiplier) <b>${peso(overtimeEarnings)}</b></p><p>Late Time In: ${lateIn?formatDuration(lateIn):'0 min'} · Late lunch return: ${lateLunch?formatDuration(lateLunch):'0 min'} <b>−${peso(lateDeduct)}</b></p>`;
+  $('breakdown').innerHTML=(Object.entries(sums).map(([kind,amount])=>`<p>${escapeHtml(kindName(kind))}: <b>${peso(amount)}</b></p>`).join('')||'<p>No attendance records in this period.</p>')+`<p>Hourly rate (daily rate ÷ paid hours): <b>${peso(hourlyRate())} / hr</b></p><p>Regular paid hours: ${hours.toFixed(2)} hr</p><p>Overtime: ${overtimeHoursTotal.toFixed(2)} hr · 130% ordinary-day base (plus applicable day multiplier) <b>${peso(overtimeEarnings)}</b></p><p>Late Time In: ${lateIn?formatDuration(lateIn):'0 min'} · Late lunch return: ${lateLunch?formatDuration(lateLunch):'0 min'} <b>−${peso(lateDeduct)}</b></p>`;
   renderSlip();
   if(navigate)document.querySelector('[data-tab="payslip"]').click();
   return true;
@@ -705,12 +709,12 @@ function renderSlip(){
   if(!pay)return;
   $('pname').textContent=APP.user.full_name;
   $('pperiod').textContent=pay.from+' to '+pay.to;
-  $('pearn').innerHTML=Object.entries(pay.sums).map(([kind,amount])=>`<div class="sliprow"><span>${escapeHtml(kindName(kind))} (${Math.round(multiplier(kind)*100)}%)</span><b>${peso(amount)}</b></div>`).join('')+`<div class="sliprow"><span>Overtime (${pay.overtimeHoursTotal.toFixed(2)} hr)</span><b>${peso(pay.overtimeEarnings)}</b></div><div class="sliprow"><span>Paid hours</span><b>${pay.hours.toFixed(2)}</b></div>`;
+  $('pearn').innerHTML=Object.entries(pay.sums).map(([kind,amount])=>`<div class="sliprow"><span>${escapeHtml(kindName(kind))} (${Math.round(multiplier(kind)*100)}%)</span><b>${peso(amount)}</b></div>`).join('')+`<div class="sliprow"><span>Hourly rate (${peso(APP.user.daily_rate)} ÷ ${Number(APP.user.paid_hours)} hrs)</span><b>${peso(hourlyRate())} / hr</b></div><div class="sliprow"><span>Regular paid hours</span><b>${pay.hours.toFixed(2)} hr</b></div><div class="sliprow"><span>Overtime (${pay.overtimeHoursTotal.toFixed(2)} hr)</span><b>${peso(pay.overtimeEarnings)}</b></div>`;
   const sortedRecords=pay.records.slice().sort((a,b)=>a.work_date.localeCompare(b.work_date));
   $('pdays').innerHTML=sortedRecords.map(entry=>{
     const kind=entryKind(entry),holiday=holidayForDate(entry.work_date);
     const label=holiday?`${holiday.holiday_name} · ${kindName(kind)}`:kindName(kind);
-    return `<div class="sliprow"><span>${escapeHtml(entry.work_date)} · ${escapeHtml(label)} (${Math.round(multiplier(kind)*100)}%)</span><b>${peso(entryGrossPay(entry))}</b></div>`;
+    return `<div class="sliprow"><span>${escapeHtml(entry.work_date)} · ${escapeHtml(label)} (${Math.round(multiplier(kind)*100)}%)<br><small>${paidHours(entry).toFixed(2)} regular hr · ${overtimeHours(entry).toFixed(2)} OT hr</small></span><b>${peso(entryGrossPay(entry)+overtimePay(entry))}</b></div>`;
   }).join('')||'<p class="hint">No saved attendance for this payroll period.</p>';
   const hasSpecialHoliday=sortedRecords.some(entry=>['specialHoliday','specialHolidayRest'].includes(entryKind(entry)));
   $('specialHolidayNote').textContent=hasSpecialHoliday?'Special non-working holiday pay is 130% of the daily rate (100% base + 30% premium) for up to 8 hours worked. If it falls on a rest day, the applicable rate is 150%. Holiday pay eligibility and company policy may vary.':'';
