@@ -168,10 +168,9 @@
       <div class="card no-print">
         <p class="eyebrow">PAY & EARNINGS</p><h2>Your payslip</h2>
         <p class="hint">Calculate a payroll period first, then print or save as PDF.</p>
-        <button class="primary" id="printPayslip" type="button">Print / Save PDF</button>
+        <button class="primary" id="printPayslip" type="button" onclick="window.print()">Print / Save PDF</button>
       </div>
       <div class="slip">
-        <img class="payslip-banner" src="image.jpg" alt="Payroll period information">
         <h2>PAYSLIP</h2><p class="center">Payroll statement</p>
         <div class="payslip-employee-grid">
           <div class="sliprow"><span>Employee name</span><b id="pname"><?=h($u['full_name'])?></b></div>
