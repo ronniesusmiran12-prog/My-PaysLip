@@ -39,6 +39,8 @@ while true; do
 
   if [[ -n "$current_status" && "$current_status" != "$previous_status" ]]; then
     change_seen_at=$now
+  elif [[ -n "$current_status" && "$change_seen_at" -eq 0 ]]; then
+    change_seen_at=$now
   elif [[ -n "$current_status" ]] && (( now - change_seen_at >= DEBOUNCE_SECONDS )); then
     sync_changes
     change_seen_at=0

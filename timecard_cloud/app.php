@@ -168,20 +168,29 @@
       <div class="card no-print">
         <p class="eyebrow">PAY & EARNINGS</p><h2>Your payslip</h2>
         <p class="hint">Calculate a payroll period first, then print or save as PDF.</p>
-        <button class="primary" onclick="window.print()">Print / Save PDF</button>
+        <button class="primary" id="printPayslip" type="button">Print / Save PDF</button>
       </div>
       <div class="slip">
+        <img class="payslip-banner" src="image.jpg" alt="Payroll period information">
         <h2>PAYSLIP</h2><p class="center">Payroll statement</p>
-        <div class="sliprow"><span>Employee name</span><b id="pname"><?=h($u['full_name'])?></b></div>
-        <div class="sliprow"><span>Payroll period</span><b id="pperiod">—</b></div>
-        <div class="sliprow"><span>Duty schedule</span><b id="slipSchedule"><?=h(format_time_12h($u['duty_start']))?> – <?=h(format_time_12h($u['duty_end']))?></b></div>
-        <h3>EARNINGS</h3><div id="pearn"></div>
-        <h3>WORK DATE BREAKDOWN</h3><div id="pdays"></div>
-        <p class="hint" id="specialHolidayNote"></p>
-        <div class="sliprow total"><b>Gross earnings</b><b id="pgross">₱0.00</b></div>
-        <h3>DEDUCTIONS</h3><div id="pdeduct"></div>
-        <div class="sliprow total"><b>Total deductions</b><b id="ptotal">₱0.00</b></div>
-        <div class="sliprow total netrow"><b>NET PAY</b><b id="pnet">₱0.00</b></div>
+        <div class="payslip-employee-grid">
+          <div class="sliprow"><span>Employee name</span><b id="pname"><?=h($u['full_name'])?></b></div>
+          <div class="sliprow"><span>Payroll period</span><b id="pperiod">—</b></div>
+          <div class="sliprow"><span>Duty schedule</span><b id="slipSchedule"><?=h(format_time_12h($u['duty_start']))?> – <?=h(format_time_12h($u['duty_end']))?></b></div>
+        </div>
+        <div class="payslip-columns">
+          <div class="payslip-column">
+            <h3>EARNINGS</h3><div id="pearn"></div>
+            <div class="sliprow total"><b>Gross earnings</b><b id="pgross">₱0.00</b></div>
+            <h3>WORK DATE BREAKDOWN</h3><div id="pdays"></div>
+            <p class="hint" id="specialHolidayNote"></p>
+          </div>
+          <div class="payslip-column">
+            <h3>DEDUCTIONS</h3><div id="pdeduct"></div>
+            <div class="sliprow total"><b>Total deductions</b><b id="ptotal">₱0.00</b></div>
+            <div class="sliprow total netrow"><b>NET PAY</b><b id="pnet">₱0.00</b></div>
+          </div>
+        </div>
         <p class="hint center">Generated from your timecard account.</p>
       </div>
     </section>

@@ -701,6 +701,13 @@ function calculatePayroll(navigate=false,showError=true){
   return true;
 }
 $('calc').onclick=()=>calculatePayroll(true);
+if($('printPayslip')){
+  $('printPayslip').onclick=()=>{
+    document.body.classList.add('payslip-printing');
+    window.print();
+  };
+}
+window.addEventListener('afterprint',()=>document.body.classList.remove('payslip-printing'));
 function renderSlip(){
   if(!pay)return;
   $('pname').textContent=APP.user.full_name;
