@@ -171,11 +171,23 @@
         <button class="primary" id="printPayslip" type="button" onclick="window.print()">Print / Save PDF</button>
       </div>
       <div class="slip">
-        <h2>PAYSLIP</h2><p class="center">Payroll statement</p>
+        <div class="payslip-header">
+          <div class="payslip-brand">
+            <span class="payslip-brand-mark">T</span>
+            <div><b>My Timecard</b><small><?=h(APP_NAME)?></small></div>
+          </div>
+          <div class="payslip-title"><span>PAYSLIP</span><b id="ppayrollStatus">Payroll statement</b></div>
+        </div>
         <div class="payslip-employee-grid">
-          <div class="sliprow"><span>Employee name</span><b id="pname"><?=h($u['full_name'])?></b></div>
-          <div class="sliprow"><span>Payroll period</span><b id="pperiod">—</b></div>
-          <div class="sliprow"><span>Duty schedule</span><b id="slipSchedule"><?=h(format_time_12h($u['duty_start']))?> – <?=h(format_time_12h($u['duty_end']))?></b></div>
+          <div class="payslip-info"><span>Employee</span><b id="pname"><?=h($u['full_name'])?></b></div>
+          <div class="payslip-info"><span>Payroll period</span><b id="pperiod">—</b></div>
+          <div class="payslip-info"><span>Duty schedule</span><b id="slipSchedule"><?=h(format_time_12h($u['duty_start']))?> – <?=h(format_time_12h($u['duty_end']))?></b></div>
+          <div class="payslip-info"><span>Daily rate</span><b>₱<?=number_format((float)$u['daily_rate'],2).' / day'?></b></div>
+        </div>
+        <div class="payslip-summary">
+          <div><span>Gross earnings</span><b id="pquickGross">₱0.00</b></div>
+          <div><span>Total deductions</span><b id="pquickDeduct">₱0.00</b></div>
+          <div class="payslip-net-summary"><span>Net pay</span><b id="pquickNet">₱0.00</b></div>
         </div>
         <div class="payslip-columns">
           <div class="payslip-column">

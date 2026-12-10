@@ -717,6 +717,10 @@ function renderSlip(){
   if(!pay)return;
   $('pname').textContent=APP.user.full_name;
   $('pperiod').textContent=pay.from+' to '+pay.to;
+  $('ppayrollStatus').textContent=pay.records.length?'Prepared payroll':'No attendance in period';
+  $('pquickGross').textContent=peso(pay.gross);
+  $('pquickDeduct').textContent=peso(pay.totalDeduct);
+  $('pquickNet').textContent=peso(pay.net);
   const earningHeader='<div class="payslip-table payslip-table-header"><span>Earning</span><span>Hour</span><span>Amount</span></div>';
   const earningRows=Object.entries(pay.sums).map(([kind,amount])=>`<div class="payslip-table payslip-table-row"><span>${escapeHtml(kindName(kind))} (${Math.round(multiplier(kind)*100)}%)</span><b>${(pay.kindHours[kind]||0).toFixed(2)}</b><b>${peso(amount)}</b></div>`).join('');
   const overtimeRow=`<div class="payslip-table payslip-table-row"><span>Overtime (${Math.round(130)}% base)</span><b>${pay.overtimeHoursTotal.toFixed(2)}</b><b>${peso(pay.overtimeEarnings)}</b></div>`;
