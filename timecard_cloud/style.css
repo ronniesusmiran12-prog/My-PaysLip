@@ -124,3 +124,105 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{ou
   .payslip-accent{background:#777!important;box-shadow:none}.payslip-meta-strip,.payslip-column,.payslip-footer{background:#fff!important;border-color:#bbb!important}.payslip-meta-strip i{background:#555!important;box-shadow:none}.payslip-seal>span{background:#fff!important;border-color:#777!important;color:#111!important}.payslip-footer{break-inside:avoid}
   .payslip-table-header,.payslip-table-row,.payslip-table-row>span,.payslip-table-row>b{color:#111!important}
 }
+
+.tabs{
+  height:58px;
+  justify-content:center;
+  gap:6px;
+  padding-inline:24px;
+  border-bottom:1px solid #263845;
+  background:rgba(11,23,33,.94);
+  backdrop-filter:blur(18px);
+}
+.tabs .tab{
+  height:44px;
+  min-width:112px;
+  margin:7px 0;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:8px;
+  border:1px solid transparent;
+  border-radius:10px;
+  padding:0 12px;
+  color:#98aab4;
+  font-size:12px;
+  transition:color .18s ease,background .18s ease,border-color .18s ease,transform .18s ease;
+}
+.tabs .tab svg{
+  width:17px;
+  height:17px;
+  flex:0 0 auto;
+  fill:none;
+  stroke:currentColor;
+  stroke-width:1.7;
+  stroke-linecap:round;
+  stroke-linejoin:round;
+}
+.tabs .tab:hover{
+  color:#dcecef;
+  background:#142632;
+  border-color:#2c4655;
+  transform:translateY(-1px);
+}
+.tabs .tab.active{
+  color:#86e6e1;
+  background:linear-gradient(145deg,rgba(36,119,130,.42),rgba(20,55,68,.72));
+  border-color:#376d79;
+  box-shadow:0 6px 16px rgba(0,0,0,.18),inset 0 1px 0 rgba(255,255,255,.04);
+}
+.tabs .tab.active:after{
+  height:2px;
+  left:18px;
+  right:18px;
+  bottom:-8px;
+  background:#62d5d1;
+  box-shadow:0 0 10px rgba(98,213,209,.48);
+}
+.tabs .tab:disabled{
+  opacity:.38;
+  filter:saturate(.5);
+}
+@media(max-width:720px){
+  .tabs{
+    height:56px;
+    justify-content:flex-start;
+    gap:4px;
+    overflow-x:auto;
+    scrollbar-width:none;
+  }
+  .tabs::-webkit-scrollbar{display:none}
+  .tabs .tab{
+    min-width:auto;
+    height:42px;
+    flex:0 0 auto;
+    padding:0 11px;
+  }
+}
+@media(max-width:480px){
+  .tabs{
+    height:62px;
+    align-items:center;
+  }
+  .tabs .tab{
+    min-width:58px;
+    height:50px;
+    margin:6px 0;
+    flex-direction:column;
+    gap:3px;
+    padding:5px 8px;
+    border-radius:9px;
+  }
+  .tabs .tab svg{
+    width:16px;
+    height:16px;
+  }
+  .tabs .tab span{
+    font-size:9px;
+  }
+  .tabs .tab.active:after{
+    left:10px;
+    right:10px;
+    bottom:-6px;
+  }
+}
