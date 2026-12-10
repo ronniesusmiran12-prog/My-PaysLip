@@ -25,11 +25,11 @@
   </header>
 
   <nav class="tabs" role="tablist" aria-label="Main navigation">
-    <button class="tab active" id="tab-attendance" role="tab" aria-selected="true" aria-controls="attendance" tabindex="0" data-tab="attendance">Timecard</button>
-    <button class="tab" id="tab-payroll" role="tab" aria-selected="false" aria-controls="payroll" tabindex="-1" data-tab="payroll">Payroll</button>
-    <button class="tab" id="tab-payslip" role="tab" aria-selected="false" aria-controls="payslip" tabindex="-1" data-tab="payslip">Payslip</button>
-    <button class="tab" id="tab-profile" role="tab" aria-selected="false" aria-controls="profile" tabindex="-1" data-tab="profile">Profile</button>
-    <button class="tab" id="tab-settings" role="tab" aria-selected="false" aria-controls="settings" tabindex="-1" data-tab="settings">Settings</button>
+    <button class="tab active" id="tab-attendance" role="tab" aria-label="Timecard" aria-selected="true" aria-controls="attendance" tabindex="0" data-tab="attendance"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3v3M17 3v3M4 9h16M5 5h14a1 1 0 0 1 1 1v14H4V6a1 1 0 0 1 1-1Zm3 8h3v3H8z"/></svg><span>Timecard</span></button>
+    <button class="tab" id="tab-payroll" role="tab" aria-label="Payroll" aria-selected="false" aria-controls="payroll" tabindex="-1" data-tab="payroll"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16v12H4zM4 10h16M7 14h4M15 14h2"/></svg><span>Payroll</span></button>
+    <button class="tab" id="tab-payslip" role="tab" aria-label="Payslip" aria-selected="false" aria-controls="payslip" tabindex="-1" data-tab="payslip"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h9l3 3v15H6zM15 3v4h4M9 11h6M9 15h6M9 18h3"/></svg><span>Payslip</span></button>
+    <button class="tab" id="tab-profile" role="tab" aria-label="Profile" aria-selected="false" aria-controls="profile" tabindex="-1" data-tab="profile"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-5 15-5 16 0"/></svg><span>Profile</span></button>
+    <button class="tab" id="tab-settings" role="tab" aria-label="Settings" aria-selected="false" aria-controls="settings" tabindex="-1" data-tab="settings"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19 12a7 7 0 0 0-.1-1l2-1.5-2-3.4-2.4 1a8 8 0 0 0-1.7-1L14.5 3h-5l-.4 3.1a8 8 0 0 0-1.7 1l-2.4-1-2 3.4L5 11a7 7 0 0 0 0 2l-2 1.5 2 3.4 2.4-1a8 8 0 0 0 1.7 1l.4 3.1h5l.4-3.1a8 8 0 0 0 1.7-1l2.4 1 2-3.4-2-1.5c.1-.3.1-.7.1-1Z"/></svg><span>Settings</span></button>
   </nav>
 
   <main>
