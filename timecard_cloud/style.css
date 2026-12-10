@@ -185,44 +185,56 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{ou
 }
 @media(max-width:720px){
   .tabs{
-    height:56px;
-    justify-content:flex-start;
-    gap:4px;
-    overflow-x:auto;
-    scrollbar-width:none;
+    position:fixed;
+    inset:auto 10px calc(10px + env(safe-area-inset-bottom));
+    z-index:50;
+    height:64px;
+    justify-content:space-around;
+    gap:2px;
+    overflow:hidden;
+    padding:6px 7px;
+    border:1px solid #2d4655;
+    border-radius:18px;
+    background:rgba(8,18,27,.96);
+    box-shadow:0 14px 34px rgba(0,0,0,.42),0 0 0 1px rgba(110,220,215,.025);
+    backdrop-filter:blur(22px);
   }
-  .tabs::-webkit-scrollbar{display:none}
   .tabs .tab{
-    min-width:auto;
-    height:42px;
-    flex:0 0 auto;
-    padding:0 11px;
+    min-width:0;
+    height:50px;
+    flex:1 1 0;
+    flex-direction:column;
+    gap:3px;
+    margin:0;
+    padding:5px 3px;
+  }
+  .tabs .tab svg{
+    width:18px;
+    height:18px;
+  }
+  .tabs .tab span{
+    max-width:62px;
+    overflow:hidden;
+    text-overflow:ellipsis;
+    font-size:9px;
+  }
+  main{
+    padding-bottom:94px;
+  }
+  .tabs .tab.active:after{
+    left:20%;
+    right:20%;
+    bottom:-7px;
   }
 }
 @media(max-width:480px){
   .tabs{
-    height:62px;
-    align-items:center;
-  }
-  .tabs .tab{
-    min-width:58px;
-    height:50px;
-    margin:6px 0;
-    flex-direction:column;
-    gap:3px;
-    padding:5px 8px;
-    border-radius:9px;
-  }
-  .tabs .tab svg{
-    width:16px;
-    height:16px;
-  }
-  .tabs .tab span{
-    font-size:9px;
+    left:8px;
+    right:8px;
+    border-radius:16px;
   }
   .tabs .tab.active:after{
-    left:10px;
-    right:10px;
-    bottom:-6px;
+    left:26%;
+    right:26%;
   }
 }
