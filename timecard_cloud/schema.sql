@@ -1,0 +1,56 @@
+CREATE TABLE users (
+  id BIGINT UNSIGNED NOT NULL AUTO_INCREMENT PRIMARY KEY,
+  full_name VARCHAR(120) NOT NULL,
+  email VARCHAR(190) NOT NULL UNIQUE,
+  password_hash VARCHAR(255) NOT NULL,
+  profile_photo VARCHAR(255) NULL,
+  daily_rate DECIMAL(10,2) NOT NULL DEFAULT 755.00,
+  paid_hours DECIMAL(5,2) NOT NULL DEFAULT 8.00,
+  break_hours DECIMAL(5,2) NOT NULL DEFAULT 1.00,
+  duty_start TIME NOT NULL DEFAULT '14:00:00',
+  duty_end TIME NOT NULL DEFAULT '23:00:00',
+  rest_day VARCHAR(12) NOT NULL DEFAULT 'Thursday',
+  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+CREATE TABLE attendance (
+  id BIGINT UNSIGNED NOT NULL AUTO_INCREMENT PRIMARY KEY,
+  user_id BIGINT UNSIGNED NOT NULL,
+  work_date DATE NOT NULL,
+  time_in TIME NULL,
+  time_out TIME NULL,
+  lunch_out TIME NULL,
+  lunch_in TIME NULL,
+  coffee_out TIME NULL,
+  coffee_in TIME NULL,
+  break_hours DECIMAL(5,2) NOT NULL DEFAULT 1.00,
+  overtime_hours DECIMAL(5,2) NOT NULL DEFAULT 0.00,
+  day_type VARCHAR(32) NOT NULL DEFAULT 'regular',
+  notes VARCHAR(255) NULL,
+  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+  UNIQUE KEY one_record_per_day (user_id, work_date),
+  CONSTRAINT fk_attendance_user FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+CREATE TABLE holidays (
+  id BIGINT UNSIGNED NOT NULL AUTO_INCREMENT PRIMARY KEY,
+  user_id BIGINT UNSIGNED NOT NULL,
+  holiday_date DATE NOT NULL,
+  holiday_name VARCHAR(150) NOT NULL,
+  holiday_type VARCHAR(24) NOT NULL,
+  UNIQUE KEY one_holiday_per_user (user_id, holiday_date),
+  CONSTRAINT fk_holiday_user FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+CREATE TABLE payroll_deductions (
+  id BIGINT UNSIGNED NOT NULL AUTO_INCREMENT PRIMARY KEY,
+  user_id BIGINT UNSIGNED NOT NULL,
+  sss DECIMAL(10,2) NOT NULL DEFAULT 500.00,
+  philhealth DECIMAL(10,2) NOT NULL DEFAULT 125.00,
+  pagibig DECIMAL(10,2) NOT NULL DEFAULT 100.00,
+  hic DECIMAL(10,2) NOT NULL DEFAULT 50.90,
+  tax DECIMAL(10,2) NOT NULL DEFAULT 0.00,
+  other_deductions DECIMAL(10,2) NOT NULL DEFAULT 0.00,
+  UNIQUE KEY one_deduction_row_per_user (user_id),
+  CONSTRAINT fk_deductions_user FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
