@@ -718,6 +718,8 @@ function renderSlip(){
   $('pname').textContent=APP.user.full_name;
   $('pperiod').textContent=pay.from+' to '+pay.to;
   $('ppayrollStatus').textContent=pay.records.length?'Prepared payroll':'No attendance in period';
+  $('ppayrollStatusBadge').textContent=pay.records.length?'Verified payroll':'Awaiting attendance';
+  $('pissued').textContent=new Intl.DateTimeFormat('en-PH',{month:'short',day:'numeric',year:'numeric',hour:'numeric',minute:'2-digit'}).format(new Date());
   $('pquickGross').textContent=peso(pay.gross);
   $('pquickDeduct').textContent=peso(pay.totalDeduct);
   $('pquickNet').textContent=peso(pay.net);

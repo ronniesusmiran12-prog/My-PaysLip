@@ -171,6 +171,7 @@
         <button class="primary" id="printPayslip" type="button" onclick="window.print()">Print / Save PDF</button>
       </div>
       <div class="slip">
+        <div class="payslip-accent" aria-hidden="true"></div>
         <div class="payslip-header">
           <div class="payslip-brand">
             <span class="payslip-brand-mark">T</span>
@@ -189,6 +190,10 @@
           <div><span>Total deductions</span><b id="pquickDeduct">₱0.00</b></div>
           <div class="payslip-net-summary"><span>Net pay</span><b id="pquickNet">₱0.00</b></div>
         </div>
+        <div class="payslip-meta-strip">
+          <span><i></i><b id="ppayrollStatusBadge">Payroll ready</b></span>
+          <span>Generated <b id="pissued">—</b></span>
+        </div>
         <div class="payslip-columns">
           <div class="payslip-column">
             <h3>EARNINGS</h3><div id="pearn"></div>
@@ -202,7 +207,10 @@
             <div class="sliprow total netrow"><b>NET PAY</b><b id="pnet">₱0.00</b></div>
           </div>
         </div>
-        <p class="hint center">Generated from your timecard account.</p>
+        <div class="payslip-footer">
+          <div><span>Electronic payslip</span><b>My Timecard &amp; Payslip</b></div>
+          <div class="payslip-seal"><span>✓</span><b>Verified<br><small>Timecard account</small></b></div>
+        </div>
       </div>
     </section>
 
