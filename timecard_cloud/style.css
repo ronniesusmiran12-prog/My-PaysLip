@@ -30,6 +30,7 @@ main{max-width:1120px;margin:0 auto;padding:32px 24px 56px}.page{display:none}.p
 .compact-heading{margin-bottom:18px}.stats{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin:0 0 16px}.stats>div{background:#fff;border:1px solid var(--line);border-radius:10px;padding:16px}.stats small{display:block;color:var(--muted);font-size:11px}.stats b{display:block;font-size:20px;color:var(--navy);margin-top:8px}.stats .net-stat{background:#eff8f4;border-color:#d9eee4}.stats .net-stat b{color:#148258}
 #breakdown p{padding:9px 0;border-bottom:1px solid var(--line);font-size:12px;color:var(--muted)}#breakdown b{float:right;color:var(--navy)}
 .slip{max-width:700px;margin:0 auto;background:#fff;border:1px solid var(--line);border-radius:10px;padding:28px}.slip h2,.center{text-align:center}.slip h2{font-size:18px;letter-spacing:1px}.slip h3{font-size:11px;letter-spacing:.8px;color:#60737f;margin:24px 0 7px}.sliprow{display:flex;justify-content:space-between;gap:10px;padding:10px 0;border-bottom:1px dotted #d5dfe4;font-size:12px}.sliprow span{color:#63737e}.total{border-top:1px solid #9cabb3;font-weight:700;margin-top:6px}.netrow{font-size:16px;color:var(--blue)}.center{font-size:12px;color:var(--muted)}
+.payslip-table{display:grid;grid-template-columns:minmax(0,1fr) 72px 110px;align-items:center;gap:8px;border-bottom:1px dotted #d5dfe4;font-size:12px}.payslip-table-header{padding:7px 0;font-size:10px;font-weight:800;text-transform:uppercase;letter-spacing:.45px;color:#7a8a95;border-bottom:1px solid #aebbc2}.payslip-table-row{padding:10px 0}.payslip-table-row>span{color:#63737e}.payslip-table-row>b:nth-of-type(1){text-align:right;color:#63737e;font-variant-numeric:tabular-nums}.payslip-table-row>b:nth-of-type(2){text-align:right;color:var(--navy);font-variant-numeric:tabular-nums}
 .payslip-employee-grid{display:block}
 .payslip-columns{display:block}
 .payslip-column{min-width:0}
@@ -69,6 +70,7 @@ table{color:#d9e5e9}td{color:#c0d0d6}th{color:#8096a2}td,th{border-color:#223441
 .stats .net-stat{background:linear-gradient(145deg,#103329,#102720);border-color:#245646}.stats .net-stat b{color:#6be0b3}
 #breakdown p{color:#9eafb8;border-color:#263845}#breakdown b{color:#e6f0f3}
 .slip{color:#e8f0f3}.slip h2{color:#f1f7f9}.slip h3{color:#73d0d4}.sliprow{border-color:#30424d}.sliprow span{color:#a2b3bc}.total{border-color:#51636d}.netrow{color:#6edbd2}
+.payslip-table{border-color:#30424d}.payslip-table-header{color:#91a5b2;border-color:#51636d}.payslip-table-row>span{color:#a2b3bc}.payslip-table-row>b:nth-of-type(1){color:#a2b3bc}.payslip-table-row>b:nth-of-type(2){color:#e8f0f3}
 .holiday-calendar{background:#0b1822;border-color:#263b49}.calendar-heading strong{color:#e5f1f4}.calendar-weekdays span{color:#8ca1ac}.calendar-empty{background:#0d1a24}.calendar-day{background:#101f2a;border-color:#263b49;color:#e5f0f3}.calendar-day:hover{background:#17303b;border-color:#43808c}.calendar-day small{color:#9bb0b9}.calendar-day.today{border-color:#5bd8d7;box-shadow:inset 0 0 0 1px #5bd8d7,0 0 12px rgba(82,212,220,.12)}.calendar-day.has-holiday.regular{background:#3a252c;border-color:#754650}.calendar-day.has-holiday.regular small{color:#f0a3a9}.calendar-day.has-holiday.special{background:#15313a;border-color:#2d6871}.calendar-day.has-holiday.special small{color:#8be2e2}.calendar-day.has-holiday.working{background:#202d37;border-color:#465a65}.calendar-day.rest-day{background:#342d1d;border-color:#716039}.calendar-day.rest-day small{color:#efd48a}
 .profile-photo-frame{background:linear-gradient(145deg,#173d4a,#16303e);color:#79e3df;box-shadow:0 10px 28px rgba(0,0,0,.3),0 0 0 1px rgba(95,219,218,.18)}
 .profile-email,.profile-info-grid{color:#d8e5e9}.auth{background:#08121b}.authbox h1{color:#eef6f8}.authbox p,.authbox label{color:#9bb0ba}.authbox input{background:#0b1822}
@@ -110,4 +112,5 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{ou
   .payslip-employee-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 18px}
   .payslip-employee-grid .sliprow:nth-child(3){grid-column:1/-1}
   .payslip-columns{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(230px,.8fr);gap:18px;align-items:start}
+  .payslip-table-header,.payslip-table-row{color:#111!important}
 }
