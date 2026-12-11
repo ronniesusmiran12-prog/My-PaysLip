@@ -3,7 +3,7 @@
 define('DB_HOST', getenv('DB_HOST') ?: '127.0.0.1');
 define('DB_NAME', getenv('DB_NAME') ?: 'mypayslip');
 define('DB_USER', getenv('DB_USER') ?: 'mypayslip_user');
-define('DB_PASS', getenv('DB_PASS') ?: '');
+define('DB_PASS', getenv('DB_PASS') ?: 'mypayslip_local_2026');
 define('APP_NAME', 'My Timecard & Payslip');
 date_default_timezone_set('Asia/Manila');
 
